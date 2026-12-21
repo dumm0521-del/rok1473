@@ -72,6 +72,8 @@ button.g{background:#25345c;color:var(--ink)}button.d{background:#4a1f24;color:#
 .hero .nm{font-size:28px;font-weight:700;overflow-wrap:anywhere}
 .metric{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .metric .kpi .v{font-size:22px}
+.pwbox{background:linear-gradient(180deg,#1d3550,#16233a);border:1px solid #4a7fc0;border-radius:12px;padding:12px 18px;min-width:min(100%,240px)}
+.pwbox .k{font-size:13px;color:#9cc4ff;font-weight:700}.pwbox .v{font-family:var(--hf);font-size:36px;line-height:1.1;color:#fff}
 .kpbox{background:linear-gradient(180deg,#4a1d1f,#2a1620);border:1px solid var(--red);border-radius:12px;padding:12px 18px;min-width:min(100%,260px)}
 .kpbox .k{font-size:13px;color:#ffb3ad;font-weight:700}.kpbox .v{font-family:var(--hf);font-size:36px;line-height:1.1;color:#fff}
 .bars{display:grid;gap:6px}
@@ -246,7 +248,7 @@ const I18N = {
     noPaste: '붙여넣은 내용이 없습니다.', savingN: (n, t) => `저장 중 ${n}/${t}`, savedN: (n, b) => `${n}개 계정 저장했습니다.` + (b ? ` 소속 메인을 못 찾아 건너뛴 서브: ${b}` : ''), stopped: n => `${n}개 저장 후 멈춤. `,
     hW: '점수 가중치', wNote: '기여 점수 = 킬포인트 × A + 전사(메인+서브) × B + 치료 × C', wK: 'A · 킬포인트', wD: 'B · 전사', wH: 'C · 치료', wSave: '가중치 저장', wSaved: '가중치를 저장했습니다.', hAcc: '등록된 계정',
     tManage: '관리', hMan: '계정 관리', manNote: '관리자가 메인 계정마다 상태(주의·경고·이주 대상·이주 완료)와 메모를 지정합니다. 고르면 바로 저장되고, 상태는 순위표와 개인 화면에 표시됩니다. 메모는 이 탭에서만 보입니다. 서브가 있는 메인 계정 줄(▸)을 누르면 서브 계정도 따로 관리할 수 있고, 제로잉을 체크한 캐릭터는 전사를 0점으로 셉니다.',
-    mQ: '찾기', mF: '상태', mSort: '정렬', sortTop: '순위 높은 순', sortLow: '순위 낮은 순', sortRecent: '최근 상태 변경 순', all: '전체', status: '상태', memo: '메모', memoPh: '사유·기한 등', changed: '변경일', zero: '제로잉', zeroSaved: (n, on) => n + ' — 제로잉 ' + (on ? '체크 (전사 0점 처리)' : '해제'),
+    mQ: '찾기', mF: '상태', mSort: '정렬', sortTop: '순위 높은 순', sortLow: '순위 낮은 순', sortRecent: '최근 상태 변경 순', all: '전체', status: '상태', memo: '메모', memoPh: '사유·기한 등', changed: '변경일', pwBox: '전투력', pwSum: x => '서브 포함 ' + x, zero: '제로잉', zeroSaved: (n, on) => n + ' — 제로잉 ' + (on ? '체크 (전사 0점 처리)' : '해제'),
     st: { '': '정상', watch: '주의', warn: '경고', move: '이주 대상', moved: '이주 완료' }, stSaved: (n, s) => `${n}: ${s}(으)로 저장했습니다.`, memoSaved: n => `${n} 메모를 저장했습니다.`, cnt: (s, n) => `${s} ${n}`,
     errPerm: '저장 권한이 없습니다. 편집 권한이 있는 사람(관리자)만 입력할 수 있습니다.', errSave: m => '저장하지 못했습니다: ' + m,
     stLocal: '이 브라우저에만 저장되는 모드 (공유 저장소 연결 안 됨)', stNoLogin: '로그인하지 않아 이 브라우저에만 저장됩니다', stSlow: '공유 저장소 응답이 늦습니다. 잠시 기다려 주세요.', stShared: n => '연맹 공유 데이터 · 계정 ' + n + '개', stErr: m => '데이터를 불러오지 못했습니다: ' + m,
@@ -280,7 +282,7 @@ const I18N = {
     noPaste: 'Nothing pasted.', savingN: (n, t) => `Saving ${n}/${t}`, savedN: (n, b) => `Saved ${n} accounts.` + (b ? ` Skipped subs without a main: ${b}` : ''), stopped: n => `Stopped after ${n}. `,
     hW: 'Score weights', wNote: 'Contribution score = Kill points × A + Dead (main+sub) × B + Healed × C', wK: 'A · Kill points', wD: 'B · Dead', wH: 'C · Healed', wSave: 'Save weights', wSaved: 'Weights saved.', hAcc: 'Registered accounts',
     tManage: 'Manage', hMan: 'Account management', manNote: 'Admins set a status (Watch, Warning, To migrate, Migrated) and a memo for each main account. Choices save right away; the status shows in the rankings and on the player page. Memos are shown only on this tab. Click a main account row (▸) to manage its sub accounts too; a character marked Zeroed has its dead counted as 0.',
-    mQ: 'Search', mF: 'Status', mSort: 'Sort', sortTop: 'Highest rank first', sortLow: 'Lowest rank first', sortRecent: 'Recently changed', all: 'All', status: 'Status', memo: 'Memo', memoPh: 'Reason, deadline…', changed: 'Changed', zero: 'Zeroed', zeroSaved: (n, on) => n + ' — zeroed ' + (on ? 'on (dead counted as 0)' : 'off'),
+    mQ: 'Search', mF: 'Status', mSort: 'Sort', sortTop: 'Highest rank first', sortLow: 'Lowest rank first', sortRecent: 'Recently changed', all: 'All', status: 'Status', memo: 'Memo', memoPh: 'Reason, deadline…', changed: 'Changed', pwBox: 'Power', pwSum: x => 'incl. subs ' + x, zero: 'Zeroed', zeroSaved: (n, on) => n + ' — zeroed ' + (on ? 'on (dead counted as 0)' : 'off'),
     st: { '': 'Normal', watch: 'Watch', warn: 'Warning', move: 'To migrate', moved: 'Migrated' }, stSaved: (n, s) => `${n}: set to ${s}.`, memoSaved: n => `Memo saved for ${n}.`, cnt: (s, n) => `${s} ${n}`,
     errPerm: 'You do not have permission to save. Only editors (admins) can enter data.', errSave: m => 'Could not save: ' + m,
     stLocal: 'Saved in this browser only (shared storage not connected)', stNoLogin: 'Not signed in — saved in this browser only', stSlow: 'Shared storage is slow to respond. Please wait.', stShared: n => 'Shared alliance data · ' + n + ' accounts', stErr: m => 'Could not load data: ' + m,
@@ -314,7 +316,7 @@ const I18N = {
     noPaste: 'لا يوجد محتوى ملصق.', savingN: (n, t) => `جارٍ الحفظ ${n}/${t}`, savedN: (n, b) => `تم حفظ ${n} حساب.` + (b ? ` تم تخطي حسابات فرعية بلا رئيسي: ${b}` : ''), stopped: n => `توقف بعد ${n}. `,
     hW: 'أوزان النقاط', wNote: 'نقاط المساهمة = نقاط القتل × A + القتلى (رئيسي+فرعي) × B + العلاج × C', wK: 'A · نقاط القتل', wD: 'B · القتلى', wH: 'C · العلاج', wSave: 'حفظ الأوزان', wSaved: 'تم حفظ الأوزان.', hAcc: 'الحسابات المسجلة',
     tManage: 'الإدارة', hMan: 'إدارة الحسابات', manNote: 'يحدد المشرف لكل حساب رئيسي حالة (مراقبة، تحذير، مطلوب النقل، تم النقل) وملاحظة. يُحفظ الاختيار فورًا، وتظهر الحالة في الترتيب وصفحة اللاعب. الملاحظات تظهر في هذا التبويب فقط. اضغط على صف الحساب الرئيسي (▸) لإدارة حساباته الفرعية أيضًا، والشخصية المعلَّمة بالتصفير تُحسب قتلاها 0.',
-    mQ: 'بحث', mF: 'الحالة', mSort: 'الترتيب حسب', sortTop: 'الأعلى مركزًا أولًا', sortLow: 'الأدنى مركزًا أولًا', sortRecent: 'آخر تغيير أولًا', all: 'الكل', status: 'الحالة', memo: 'ملاحظة', memoPh: 'السبب، المهلة…', changed: 'تاريخ التغيير', zero: 'تصفير', zeroSaved: (n, on) => n + ' — التصفير ' + (on ? 'مفعّل (القتلى تُحسب 0)' : 'ملغى'),
+    mQ: 'بحث', mF: 'الحالة', mSort: 'الترتيب حسب', sortTop: 'الأعلى مركزًا أولًا', sortLow: 'الأدنى مركزًا أولًا', sortRecent: 'آخر تغيير أولًا', all: 'الكل', status: 'الحالة', memo: 'ملاحظة', memoPh: 'السبب، المهلة…', changed: 'تاريخ التغيير', pwBox: 'القوة', pwSum: x => 'مع الفرعية ' + x, zero: 'تصفير', zeroSaved: (n, on) => n + ' — التصفير ' + (on ? 'مفعّل (القتلى تُحسب 0)' : 'ملغى'),
     st: { '': 'عادي', watch: 'مراقبة', warn: 'تحذير', move: 'مطلوب النقل', moved: 'تم النقل' }, stSaved: (n, s) => `${n}: تم التعيين إلى ${s}.`, memoSaved: n => `تم حفظ ملاحظة ${n}.`, cnt: (s, n) => `${s} ${n}`,
     errPerm: 'ليست لديك صلاحية الحفظ. يمكن للمحررين (المشرفين) فقط إدخال البيانات.', errSave: m => 'تعذر الحفظ: ' + m,
     stLocal: 'يُحفظ في هذا المتصفح فقط (التخزين المشترك غير متصل)', stNoLogin: 'لم تسجّل الدخول — يُحفظ في هذا المتصفح فقط', stSlow: 'التخزين المشترك بطيء في الاستجابة. يرجى الانتظار.', stShared: n => 'بيانات التحالف المشتركة · ' + n + ' حساب', stErr: m => 'تعذر تحميل البيانات: ' + m,
@@ -378,9 +380,9 @@ function compute() {
     // 제로잉 체크한 캐릭터는 전사를 0으로 셈 (캡틴 2026-12-21)
     const subs = subsOf.get(m.id), subDead = subs.reduce((t, s) => t + (s.zero ? 0 : +s.dead || 0), 0);
     const kp = +m.kp || 0, ownDead = m.zero ? 0 : +m.dead || 0, dead = ownDead + subDead, heal = +m.heal || 0;
-    return { ...m, subs, kp, ownDead, subDead, dead, heal, kpd: dead ? kp / dead : 0, score: kp * cfg.wK + dead * cfg.wD + heal * cfg.wH };
+    return { ...m, subs, kp, ownDead, subDead, dead, heal, pw: powOf(m) || 0, kpd: dead ? kp / dead : 0, score: kp * cfg.wK + dead * cfg.wD + heal * cfg.wH };
   });
-  ['score', 'kp', 'dead', 'heal', 'kpd'].forEach(k => {
+  ['score', 'kp', 'dead', 'heal', 'kpd', 'pw'].forEach(k => {
     const s = list.slice().sort((a, b) => b[k] - a[k]);
     s.forEach((r, i) => { r['r_' + k] = i > 0 && s[i - 1][k] === r[k] ? s[i - 1]['r_' + k] : i + 1; });
   });
@@ -513,6 +515,7 @@ function renderSearch(C) {
   const box = (k, label, v, sub) => `<div class="kpi"><div class="k">${esc(label)}</div><div class="v">${N(fmt(v))}</div><div class="note">${esc(T('ofN', m['r_' + k], n))}${sub ? ' · ' + esc(sub) : ''}</div></div>`;
   $('detail').innerHTML = `<div class="card">
     <div class="hero"><div class="big">${esc(T('rk', m.r_score))}</div><div style="flex:1 1 200px"><div class="nm">${esc(m.name)}${badge(m.status)}</div><div class="note">${esc(T('heroInfo', m.gid, m.subs.length, n))}</div></div>
+      <div class="pwbox"><div class="k">${esc(T('pwBox'))}</div><div class="v">${m.pw ? N(fmt(m.pw)) : '—'}</div><div class="note">${m.pw ? esc(T('ofN', m.r_pw, n)) : ''}${m.subs.length ? (m.pw ? ' · ' : '') + esc(T('pwSum', fmt(m.pw + m.subs.reduce((t, s) => t + (powOf(s) || 0), 0)))) : ''}</div></div>
       <div class="kpbox"><div class="k">${esc(T('kpBox'))}</div><div class="v">${N(fmt(m.kp))}</div><div class="note">${esc(T('ofN', m.r_kp, n))} · × ${esc(cfg.wK)} = ${esc(T('pts', fmt(m.kp * cfg.wK)))}</div></div></div>
     <div class="metric">${box('score', T('score'), m.score)}${box('kpd', T('kpd'), m.kpd, T('kpdNote'))}${box('dead', T('deadMS'), m.dead, '× ' + cfg.wD + ' = ' + T('pts', fmt(m.dead * cfg.wD)))}${box('heal', T('heal'), m.heal, '× ' + cfg.wH + ' = ' + T('pts', fmt(m.heal * cfg.wH)))}</div>
   </div>
